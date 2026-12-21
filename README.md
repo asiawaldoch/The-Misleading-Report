@@ -16,10 +16,31 @@ The main challenge was to work with someone else's report, identify misleading r
 | **Raport (Report)** | Contains the main sales results for 2025, including revenue, number of transactions, average transaction value, gross margin, and target achievement. It also shows sales by store, product category, and month. |
 | **Dane (Data)** | Contains the raw sales data, including transaction IDs, dates, stores, products, quantities, prices, discounts, transaction status, and costs. |
 | **Produkty (Products)** | Contains the main product list, including product IDs, names, categories, prices, and unit costs. |
+| **Produkty_nowe (New Products)** | Contains six new electric bike models (RE-01 to RE-06), including their IDs, names, prices, and unit costs. These products were not included in the main Products worksheet, which caused errors in the original cost calculations. |
 
 ## <h1 align="center">2. IDENTIFYING ANOMALIES</h1>
 
 ## 1. Data worksheet
+
+### - VLOOKUP Without Exact Match
+
+The original formula did not include FALSE as the fourth argument. By default, VLOOKUP uses an approximate match when the fourth argument is omitted.
+
+The electric bike models (RE-01 to RE-06) were stored in a separate worksheet, Produkty_nowe, and were not included in the main Produkty table.
+
+As a result, Excel returned the unit cost of an unrelated product (R-024: PLN 1,569.90) instead of the correct electric bike costs.
+
+<h3 align="center">Before:</h3>
+
+<p align="center">
+  <img src="IMAGES/screen33.png" alt="screen33">
+</p>
+
+<h3 align="center">After:</h3>
+
+<p align="center">
+  <img src="IMAGES/screen34.png" alt="screen34">
+</p>
 
 ### - Inconsistent store name
 The store name “Krakow” was not consistent with “Kraków”. I used Replace Values to standardise the name.
@@ -235,7 +256,7 @@ The original revenue-share formula did notlock the total revenue cell. I used an
 <h3 align="center">After:</h3>
 
 <p align="center">
-  <img src="IMAGES/screen28.png" alt="screen28">
+  <img src="IMAGES/screen32.png" alt="screen32">
 </p>
 
 
@@ -274,4 +295,93 @@ Gross margin percentage must be calculated as (Revenue − Cost) / Revenue, not 
 ### - Monthly results do not match the main KPI
 
 The monthly pivot shows PLN 14,024,217.55 of completed revenue, while the main KPI shows PLN 13,693,594.05. The difference is PLN 330,623.50. I need to review the pivot source, refresh it and arrange months in chronological order.
+
+<h1 align="center">Business Analysis: Original vs. Corrected Report</h1>
+
+The original sales report presented very positive results for 2025. However, after reviewing the data and calculations, I found several errors that significantly changed the business conclusions.
+
+## 1. Annual Revenue and Target Achievement
+
+### Original conclusion: 
+
+2025 was a record year, with PLN 15.1 million in revenue and 112% target achievement.
+
+### Corrected findings:
+
+Revenue: PLN 13.69 million
+Annual sales target: PLN 15 million
+Target achievement: 91.3%
+
+### Business insight:
+
+The company did not achieve its annual sales target. Revenue was approximately PLN 1.31 million below the target.
+
+There is also no historical data to confirm that 2025 was a record year.
+
+## 2. Gross Margin and Electric Bikes
+
+### Original conclusion:
+
+The company achieved an 82% gross margin, while electric bikes generated a margin above 600%. Based on these results, the previous analyst recommended doubling electric bike inventory in 2026.
+
+### Corrected findings:
+
+Original reported gross margin: 82%
+Revised reported gross margin: 34.0%
+Original reported electric bike margin: over 600%
+Revised reported electric bike margin: 24.2%
+
+### Business insight:
+
+Two major errors affected the results:
+
+The gross margin formula used cost instead of revenue as the denominator.
+The VLOOKUP formula used an approximate match, assigning incorrect costs to electric bikes.
+
+After correcting these errors, the overall gross margin decreased to 34.0%, while the electric bike margin decreased to 24.2%.
+
+This completely changes the original assessment of electric bike profitability.
+
+## 3. Store Performance
+
+### Original conclusion:
+
+Poznań was identified as the best-performing store, achieving 108% of its annual target.
+
+Gdańsk was considered the weakest store, reaching only 91% of its target.
+
+### Business Insight
+
+The original report incorrectly identified the best and worst-performing stores.
+
+The corrected analysis shows that:
+
+Gdańsk achieved the highest percentage of its annual target (99.6%).
+Warsaw Wola achieved the lowest percentage (85.1%).
+Warsaw Mokotów generated the highest revenue (PLN 2.77 million).
+
+## 4. Monthly Sales and December Performance
+
+### Original conclusion:
+
+December was identified as the weakest month, generating only PLN 360,000 in revenue.
+
+Based on this result, the previous analyst recommended reducing the December 2026 marketing budget.
+
+### Corrected findings:
+
+According to the updated monthly sales table:
+
+January: PLN 486,896
+December: PLN 1,173,206
+July: PLN 1,782,681
+
+### Business Insight
+
+The corrected monthly report presents a different picture of seasonal sales performance.
+
+January recorded the lowest revenue, while July recorded the highest.
+
+December performed significantly better than the original report suggested.
+
 
