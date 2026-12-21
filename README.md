@@ -24,6 +24,14 @@ The main challenge was to work with someone else's report, identify misleading r
 ### - Inconsistent store name
 The store name “Krakow” was not consistent with “Kraków”. I used Replace Values to standardise the name.
 
+Before:
+
+
+
+After:
+
+
+
 ### - Incorrect discount format
 The discount column needed a consistent format. I converted the values into decimal fractions and applied percentage formatting. The revised data includes discounts of 5%, 10%, 15% and 20%.
 
